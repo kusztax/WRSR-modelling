@@ -17,7 +17,7 @@ Feltárás: `docs/10-line-spacing-findings.md`. Kód: `src/line_spacing.{h,cpp}`
 
 A teszt- és feltáró kód (`line_probe`, `spacing_test`) törölve.
 
-## Tesztlista (Mac, TesmioLoader, 1.2.0.8 build 6B05A574)
+## Tesztlista (Mac, TesmioLoader, 1.2.0.9 build 6B05A574)
 1. [x] Napló: `the line window has the spacing switch`.
 2. [x] Villamosvonal ablakában van kapcsoló; bekapcsolva a közel érő villamos lassít.
 3. [x] Mentés + visszatöltés: a pipa megmarad, a lassítás is.
@@ -30,3 +30,10 @@ A teszt- és feltáró kód (`line_probe`, `spacing_test`) törölve.
 ## Workshop
 
 Elem: 3845880902 (feltöltve 2026-11-25, rejtve). `tools/package-spacing.sh`, majd `clean`.
+
+## 1.0.1 (2026-11-30)
+
+- A jármű mezőit (típus +0x1748, kategória +0x2B8, osztály +0x8650) a játék kódjában
+  ellenőrzi indításkor (két egyedi minta); ha egy frissítés elmozdítja őket, semmit nem ír.
+- A build 6B05A574 = **1.2.0.9** (Steam frissítés 2026-11-25 17:30): a 6B0097B2 volt az 1.2.0.8.
+  Mindkét mod 1.2.0.9-en tesztelt; a Rail Priority 1.2.0.8-on is.

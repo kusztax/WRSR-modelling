@@ -12,7 +12,7 @@
 namespace wrsr::line_spacing {
 namespace {
 
-// Game 1.2.0.8 layout (docs/10-line-spacing-findings.md).
+// Game 1.2.0.9 layout (build 6B05A574) (docs/10-line-spacing-findings.md).
 constexpr uintptr_t kLineKind     = 0x4;     // line -> 1 = road
 constexpr uintptr_t kLineVehBegin = 0x240;   // line -> vector<vehicle*>
 constexpr uintptr_t kVehType      = 0x1748;  // vehicle -> type
@@ -130,7 +130,7 @@ bool Start(const TsmHost* host, HMODULE exe)
     if (aob::ScanModule(exe, ".text", kSigTypeCat, "vehicle type/category").result != aob::Result::Unique ||
         aob::ScanModule(exe, ".text", kSigTypeClass, "vehicle type/class").result != aob::Result::Unique)
     {
-        Log("spacing vehicle layout not as in game 1.2.0.8 (game update?) - tram line spacing OFF, game unchanged");
+        Log("spacing vehicle layout not as in game 1.2.0.9 (game update?) - tram line spacing OFF, game unchanged");
         return false;
     }
     aob::Hit gate = aob::ScanModule(exe, ".text", kSigGate, "line spacing gate");

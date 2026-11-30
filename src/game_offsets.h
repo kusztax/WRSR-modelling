@@ -37,7 +37,7 @@ struct VehicleLayout
 };
 inline const VehicleLayout kLayouts[] = {
     {0x1708, 0x294, 0x8600, "1.1.1.x"},
-    {0x1748, 0x2B8, 0x8650, "1.2.0.8"},
+    {0x1748, 0x2B8, 0x8650, "1.2.0.8-1.2.0.9"},
 };
 inline VehicleLayout g_layout      = kLayouts[0];
 inline bool          g_layoutKnown = false;

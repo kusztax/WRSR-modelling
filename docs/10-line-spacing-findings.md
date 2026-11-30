@@ -1,4 +1,4 @@
-# Sortávolság villamosra / motorkocsira – feltárás (játék 1.2.0.8, build 6B05A574)
+# Sortávolság villamosra / motorkocsira – feltárás (játék 1.2.0.9, build 6B05A574)
 
 A vanília 1.2 „sortávolság” csak közúti vonalon kapcsolható. Feltárás memóriából
 (különbségi szkennelés) és az exe statikus elemzéséből (`objdump`).
