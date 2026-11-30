@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.20)
 project(wrsr_rail_mod VERSION 1.3.0 LANGUAGES C CXX)
 
 # Tram & Railcar Spacing, the second plugin in this repository.
-set(TRAM_SPACING_VERSION 1.0.0)
+set(TRAM_SPACING_VERSION 1.0.1)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

@@ -36,6 +36,13 @@ const char kSigWindow[] =
 constexpr size_t kWindowSiteOff = 8;   // the cmp
 const unsigned char kWindowSite[6] = {0x83, 0x7E, 0x04, 0x01, 0x0F, 0x85};
 
+// The vehicle offsets above are read straight from game objects, so they are
+// checked in the game's own code first: `mov rax,[rbx+1748h]; mov ecx,[rax+2B8h];
+// sub ecx,4; test ecx,~2; jnz` (the line code that adds a vehicle) and `mov rcx,[rbx+1748h]; mov r8d,[rcx+8650h]`. A game update that
+// moves a field changes these bytes, and then nothing is patched.
+const char kSigTypeCat[]   = "48 8B 83 48 17 00 00 8B 88 B8 02 00 00 83 E9 04 F7 C1 FD FF FF FF 75 ?? 4D 8B 07";
+const char kSigTypeClass[] = "48 8B 8B 48 17 00 00 44 8B 81 50 86 00 00";
+
 typedef char (*GateFn)(void* line);
 GateFn g_origGate = nullptr;
 
@@ -120,6 +127,12 @@ bool PatchWindow(const TsmHost* host, HMODULE exe)
 
 bool Start(const TsmHost* host, HMODULE exe)
 {
+    if (aob::ScanModule(exe, ".text", kSigTypeCat, "vehicle type/category").result != aob::Result::Unique ||
+        aob::ScanModule(exe, ".text", kSigTypeClass, "vehicle type/class").result != aob::Result::Unique)
+    {
+        Log("spacing vehicle layout not as in game 1.2.0.8 (game update?) - tram line spacing OFF, game unchanged");
+        return false;
+    }
     aob::Hit gate = aob::ScanModule(exe, ".text", kSigGate, "line spacing gate");
     if (gate.result != aob::Result::Unique ||
         !hooks::InstallHostHook("line spacing gate", gate.addr, (void*)&GateDetour, (void**)&g_origGate,
